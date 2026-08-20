@@ -3,6 +3,8 @@
 A static linter for alerting rules that **assert what they cannot see**.
 
 ```
+go install github.com/danielfstefan/alertlint@latest
+
 alertlint --alertmanager alertmanager.yml rules/
 ```
 
