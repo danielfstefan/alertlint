@@ -53,7 +53,7 @@ statically decidable and this linter does not guess.
 
 It compares hostnames, and nothing more. It cannot see a shared TLS trust store,
 a shared resolver, a shared interpreter, a shared credential store or a shared
-scheduler — which are the dependencies that actually take both paths down
+scheduler, which are the dependencies that actually take both paths down
 together. Different hosts, URLs and code paths are **not** independence.
 
 Naming the common dependency stays a human job. This check narrows where to
