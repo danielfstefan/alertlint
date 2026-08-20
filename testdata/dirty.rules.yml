@@ -1,0 +1,22 @@
+groups:
+  - name: dirty
+    rules:
+      - alert: IngestStalled
+        expr: sum(rate(rows_ingested_total[15m])) == 0
+        for: 10m
+        annotations:
+          summary: "No rows ingested in 15 minutes"
+          description: "This is caused by the upstream Kafka consumer falling behind."
+          runbook: "Restart the ingest deployment and it will catch up."
+
+      - alert: ErrorsAppeared
+        expr: increase(http_errors_total[5m]) > 0
+        for: 1m
+        annotations:
+          summary: "Errors in the last 5 minutes"
+
+      - alert: ProbeFailing
+        expr: probe_success{instance="hooks.example.com"} == 0
+        for: 5m
+        annotations:
+          summary: "Probe failing for {{ $labels.instance }}"

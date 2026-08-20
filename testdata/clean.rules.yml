@@ -1,0 +1,17 @@
+groups:
+  - name: clean
+    rules:
+      # Zero is interpretable: `up` proves the writer was alive.
+      - alert: IngestStalled
+        expr: sum(rate(rows_ingested_total[15m])) == 0 and on() up{job="ingest"} == 1
+        for: 10m
+        annotations:
+          summary: "No rows ingested in 15m while the exporter is up"
+          description: "Observed {{ $value }} rows/s from {{ $labels.job }}."
+
+      # Compared against a trailing baseline, not the literal 0.
+      - alert: ErrorRateAboveBaseline
+        expr: increase(http_errors_total[5m]) > 3 * avg_over_time(http_errors_total[7d])
+        for: 5m
+        annotations:
+          summary: "Error count {{ $value }} exceeds its 7d baseline"
