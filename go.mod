@@ -1,4 +1,4 @@
-module github.com/danielstefan/alertlint
+module github.com/danielfstefan/alertlint
 
 go 1.26.5
 
