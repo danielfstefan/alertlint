@@ -8,7 +8,24 @@ go install github.com/danielfstefan/alertlint@latest
 alertlint --alertmanager alertmanager.yml rules/
 ```
 
-Exit 0 clean, 1 findings, 2 usage or read error. Every finding cites `file:line`.
+Exit 0 clean, 1 findings, 2 usage error, read error, or **no rule files found**.
+Every finding cites `file:line`.
+
+A path containing no rule files exits 2, not 0. `0 findings` from 0 files scanned
+is not a clean bill of health, and a green CI step must never mean *nothing was
+checked*. `--quiet` does not suppress it.
+
+## Prebuilt binaries
+
+No Go toolchain needed. Each release carries darwin and linux builds for amd64
+and arm64, plus `checksums.txt`:
+
+```
+curl -fsSL https://github.com/danielfstefan/alertlint/releases/latest/download/alertlint_v0.1.1_linux_amd64.tar.gz | tar -xz
+./alertlint rules/
+```
+
+Verify with `shasum -a 256 -c checksums.txt`.
 
 No model at inference. A YAML walk and a handful of regexes, so it costs nothing
 to run and it regenerates for free forever.
